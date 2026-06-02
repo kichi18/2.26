@@ -1,0 +1,65 @@
+using System;
+using System.Windows.Forms;
+using System.Drawing;
+
+namespace C_Form作成
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string input = textBox1.Text;
+            int num1 = int.Parse(input);
+
+            //5より小さい
+            if (num1 < 5)
+            {
+                if (num1 % 2 == 0)
+                {
+                    label2.Text = "5より小さい2の倍数";
+                }
+                else
+                {
+                    label2.Text = "5より小さい2の倍数ではない";
+                }
+            }
+
+            else
+            {
+                if (num1 % 2 == 0)
+                {
+                    label2.Text = "5以上　2の倍数";
+                }
+                else
+                {
+                    label2.Text = "5以上　2の倍数ではない";
+                }
+
+            }
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox1_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if(!char.IsDigit( e.KeyChar) && (e.KeyChar != (char)Keys.Back))
+            {
+                e.Handled = true;
+            }
+        }
+    }
+}
