@@ -1,7 +1,6 @@
 using System;
 using System.Windows.Forms;
 using System.Drawing;
-using System.Drawing.Text;
 
 namespace C_Form作成
 {
@@ -15,7 +14,12 @@ namespace C_Form作成
         private void button1_Click(object sender, EventArgs e)
         {
             string input = textBox1.Text;
-            int num1 = int.Parse(input);
+            bool result = int.TryParse(input,out int num1);
+            if (!result)
+            {
+                label2.Text = "数値を入力してください";
+                return;
+            }
 
             //5より小さい
             if (num1 < 5)
