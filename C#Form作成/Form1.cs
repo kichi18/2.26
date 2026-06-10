@@ -72,7 +72,7 @@ namespace C_Form作成
             string input = textBox2.Text;
 
             //入力ボックスに入力されているか
-            if (string.IsNullOrEmpty(input))
+            if (string.IsNullOrWhiteSpace(input))
             {
                 label5.Text = "からっぽ";
                 label5.ForeColor = Color.Yellow;
